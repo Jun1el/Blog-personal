@@ -1,0 +1,91 @@
+@model AndresLaTorre.Blog.Web.ViewModels.Admin.PostEditViewModel
+@{
+    ViewData["Title"] = "Editar Artículo";
+}
+
+<h1 class="section-title mb-4"><i class="bi bi-pencil"></i> Editar Artículo</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card card-custom">
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label">Título</label>
+                        <input asp-for="Title" class="form-control form-control-custom" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Content" class="form-label">Contenido (Markdown)</label>
+                        <textarea asp-for="Content" class="form-control form-control-custom"
+                                  rows="20" id="markdownEditor"></textarea>
+                        <span asp-validation-for="Content" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Excerpt" class="form-label">Resumen (opcional)</label>
+                        <textarea asp-for="Excerpt" class="form-control form-control-custom" rows="3"></textarea>
+                        <span asp-validation-for="Excerpt" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CoverImageUrl" class="form-label">URL de imagen de portada (opcional)</label>
+                        <input asp-for="CoverImageUrl" class="form-control form-control-custom" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Categorías</label>
+                        <div class="row">
+                            @foreach (var cat in Model.AvailableCategories)
+                            {
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SelectedCategoryIds" value="@cat.Id"
+                                               class="form-check-input"
+                                               @(Model.SelectedCategoryIds.Contains(cat.Id) ? "checked" : "") />
+                                        <label class="form-check-label text-muted-custom">@cat.Name</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="IsPublished" class="form-check-input" />
+                        <label asp-for="IsPublished" class="form-check-label text-muted-custom">Publicado</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="bi bi-check-circle"></i> Actualizar
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-custom">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-custom">
+            <div class="card-body">
+                <h5 class="text-accent"><i class="bi bi-info-circle"></i> Guía Markdown</h5>
+                <hr class="border-secondary" />
+                <small class="text-muted-custom">
+                    <p><code># Título H1</code></p>
+                    <p><code>## Título H2</code></p>
+                    <p><code>**negrita**</code></p>
+                    <p><code>*cursiva*</code></p>
+                    <p><code>`código inline`</code></p>
+                    <p><code>```csharp<br/>código en bloque<br/>```</code></p>
+                    <p><code>- lista item</code></p>
+                    <p><code>[link](url)</code></p>
+                    <p><code>![alt](url)</code></p>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>

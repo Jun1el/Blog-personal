@@ -1,0 +1,111 @@
+@model AndresLaTorre.Blog.Web.ViewModels.Blog.PostDetailViewModel
+@{
+    ViewData["Title"] = Model.Post.Title;
+    ViewData["Description"] = Model.Post.Excerpt ?? Model.Post.Title;
+}
+
+<article class="py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="mb-3">
+                @foreach (var pc in Model.Post.PostCategories)
+                {
+                    <span class="badge category-badge">@pc.Category.Name</span>
+                }
+            </div>
+
+            <h1 class="display-5 fw-bold mb-3">@Model.Post.Title</h1>
+
+            <div class="d-flex align-items-center gap-3 mb-4 text-muted-custom">
+                <span>
+                    <i class="bi bi-person"></i> @Model.Post.Author.DisplayName
+                </span>
+                <span>
+                    <i class="bi bi-calendar3"></i> @(Model.Post.PublishedAt ?? Model.Post.CreatedAt).ToString("dd 'de' MMMM, yyyy")
+                </span>
+                @if (Model.Post.UpdatedAt.HasValue)
+                {
+                    <span>
+                        <i class="bi bi-pencil"></i> Actualizado: @Model.Post.UpdatedAt.Value.ToString("dd MMM yyyy")
+                    </span>
+                }
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Post.CoverImageUrl))
+            {
+                <img src="@Model.Post.CoverImageUrl" class="img-fluid rounded mb-4 w-100" alt="@Model.Post.Title"
+                     style="max-height: 400px; object-fit: cover;" />
+            }
+
+            <div class="post-content mb-5">
+                @Html.Raw(Model.RenderedContent)
+            </div>
+
+            <hr class="border-secondary" />
+
+            <div class="d-flex align-items-center gap-3 mt-4">
+                @if (Model.IsAuthenticated)
+                {
+                    <button id="likeBtn" class="btn @(Model.HasLiked ? "btn-liked" : "btn-outline-custom")"
+                            data-post-id="@Model.Post.Id">
+                        <i class="bi @(Model.HasLiked ? "bi-heart-fill" : "bi-heart")"></i>
+                        <span id="likeCount">@Model.LikeCount</span>
+                    </button>
+                }
+                else
+                {
+                    <span class="text-muted-custom">
+                        <i class="bi bi-heart"></i> @Model.LikeCount likes
+                        <small> - <a asp-controller="Account" asp-action="Login">Inicia sesión</a> para dar like</small>
+                    </span>
+                }
+            </div>
+
+            <div class="mt-5">
+                <a asp-controller="Blog" asp-action="Index" class="btn btn-outline-custom">
+                    <i class="bi bi-arrow-left"></i> Volver al blog
+                </a>
+            </div>
+        </div>
+    </div>
+</article>
+
+@section Scripts {
+    <script>
+        document.getElementById('likeBtn')?.addEventListener('click', async function () {
+            const btn = this;
+            const postId = btn.dataset.postId;
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                || document.querySelector('meta[name="RequestVerificationToken"]')?.content;
+
+            try {
+                const response = await fetch(`/api/Like/toggle/${postId}`, {
+                    method: 'POST',
+                    headers: {
+                        'RequestVerificationToken': token,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('likeCount').textContent = data.likeCount;
+                    const icon = btn.querySelector('i');
+                    if (data.liked) {
+                        btn.classList.remove('btn-outline-custom');
+                        btn.classList.add('btn-liked');
+                        icon.classList.remove('bi-heart');
+                        icon.classList.add('bi-heart-fill');
+                    } else {
+                        btn.classList.remove('btn-liked');
+                        btn.classList.add('btn-outline-custom');
+                        icon.classList.remove('bi-heart-fill');
+                        icon.classList.add('bi-heart');
+                    }
+                }
+            } catch (e) {
+                console.error('Error toggling like:', e);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,51 @@
+@model AndresLaTorre.Blog.Web.ViewModels.Account.RegisterViewModel
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <div class="card card-custom">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4 text-accent">
+                    <i class="bi bi-person-plus"></i> Crear cuenta
+                </h2>
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="form-label"></label>
+                        <input asp-for="UserName" class="form-control form-control-custom" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control form-control-custom" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control form-control-custom" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control form-control-custom" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">Crear cuenta</button>
+
+                    <div class="text-center">
+                        <span class="text-muted-custom">¿Ya tienes cuenta?</span>
+                        <a asp-controller="Account" asp-action="Login" class="text-accent">Inicia sesión</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

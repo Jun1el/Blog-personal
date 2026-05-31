@@ -1,0 +1,88 @@
+﻿@model AndresLaTorre.Blog.Web.ViewModels.Home.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    ViewData["Description"] = "Blog personal de Andrés La Torre - Desarrollador .NET, SQL Server y aplicaciones empresariales";
+}
+
+<section class="hero-section text-center py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8 mx-auto">
+            <div class="profile-image-wrapper mb-4">
+                <div class="profile-image-placeholder">
+                    <i class="bi bi-person-fill display-1"></i>
+                </div>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">
+                Hola, soy <span class="text-accent">Andrés La Torre</span>
+            </h1>
+            <p class="lead text-muted-custom mb-4">
+                Desarrollador .NET | Estudiante de Ingeniería en la UNI | Perú
+            </p>
+            <p class="text-muted-custom mb-4">
+                Especializado en ASP.NET Core, SQL Server y desarrollo de aplicaciones empresariales.
+                Con experiencia en optimización de Stored Procedures y mantenimiento de sistemas críticos.
+            </p>
+            <div class="tech-badges mb-4">
+                <span class="badge tech-badge">C#</span>
+                <span class="badge tech-badge">ASP.NET Core</span>
+                <span class="badge tech-badge">SQL Server</span>
+                <span class="badge tech-badge">Entity Framework</span>
+                <span class="badge tech-badge">JavaScript</span>
+                <span class="badge tech-badge">Git</span>
+            </div>
+            <div class="d-flex gap-3 justify-content-center">
+                <a asp-controller="Blog" asp-action="Index" class="btn btn-primary-custom btn-lg">
+                    <i class="bi bi-journal-code"></i> Ver Blog
+                </a>
+                <a asp-controller="Home" asp-action="About" class="btn btn-outline-custom btn-lg">
+                    <i class="bi bi-person"></i> Sobre mí
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <h2 class="section-title text-center mb-4">
+        <i class="bi bi-lightning-charge"></i> Últimos Artículos
+    </h2>
+    @if (Model.RecentPosts.Any())
+    {
+        <div class="row g-4">
+            @foreach (var post in Model.RecentPosts)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-custom h-100">
+                        @if (!string.IsNullOrEmpty(post.CoverImageUrl))
+                        {
+                            <img src="@post.CoverImageUrl" class="card-img-top card-img-custom" alt="@post.Title" />
+                        }
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@post.Title</h5>
+                            <p class="card-text text-muted-custom flex-grow-1">
+                                @(post.Excerpt ?? (post.Content.Length > 120 ? post.Content.Substring(0, 120) + "..." : post.Content))
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <small class="text-muted-custom">
+                                    <i class="bi bi-calendar3"></i> @(post.PublishedAt ?? post.CreatedAt).ToString("dd MMM yyyy")
+                                </small>
+                                <small class="text-muted-custom">
+                                    <i class="bi bi-heart"></i> @post.PostLikes.Count
+                                </small>
+                            </div>
+                            <a asp-controller="Blog" asp-action="Detail" asp-route-slug="@post.Slug"
+                               class="btn btn-sm btn-outline-custom mt-3">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-journal-x display-1 text-muted-custom"></i>
+            <p class="text-muted-custom mt-3">Aún no hay artículos publicados. ¡Pronto habrá contenido!</p>
+        </div>
+    }
+</section>

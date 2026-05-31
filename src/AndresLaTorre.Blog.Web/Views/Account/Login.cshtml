@@ -1,0 +1,49 @@
+@model AndresLaTorre.Blog.Web.ViewModels.Account.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <div class="card card-custom">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4 text-accent">
+                    <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+                </h2>
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <form method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control form-control-custom" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control form-control-custom" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label text-muted-custom"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">Iniciar sesión</button>
+
+                    <div class="text-center">
+                        <a asp-controller="Account" asp-action="ForgotPassword" class="text-accent">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+                    <div class="text-center mt-2">
+                        <span class="text-muted-custom">¿No tienes cuenta?</span>
+                        <a asp-controller="Account" asp-action="Register" class="text-accent">Regístrate</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
